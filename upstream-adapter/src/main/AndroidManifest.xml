@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Needed to download the pinned upstream runtime artifact and by extension execution itself. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <queries>
+        <!-- The upstream runtime host APK declares this package; upstream's own plugin declares it too. -->
+        <package android:name="com.anymex.runtimehost" />
+    </queries>
+
+</manifest>

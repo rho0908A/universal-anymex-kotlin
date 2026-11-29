@@ -1,0 +1,20 @@
+{
+    "schemaVersion": 1,
+    "repository": "RyanYuuki/AnymeXExtensionRuntimeBridge",
+    "release": {
+        "tag": "v2.7.7",
+        "name": "v2.7.7",
+        "publishedAt": "2026-11-28T12:31:53Z",
+        "assetName": "anymex_runtime_host.apk",
+        "downloadUrl": "https://github.com/RyanYuuki/AnymeXExtensionRuntimeBridge/releases/download/v2.7.7/anymex_runtime_host.apk",
+        "sizeBytes": 15620653,
+        "sha256": "f999d75351b7dadc1a651aed074864185152a44efae88d31f33a4f44c8b5b0f9"
+    },
+    "syncedAt": "2026-11-29T07:01:05Z",
+    "contractSha256": "3d6d39908391ca59775a1f26f711b58176375052202306840839a8cb3f8aed2c",
+    "lastCommit": {
+        "sha": "e4e8e48b200a6071a9bd50bdf76abe5da35ee625",
+        "message": "Merge branch 'main' of https://github.com/RyanYuuki/AnymeXExtensionRuntimeBridge",
+        "date": "2026-11-29T06:32:35Z"
+    }
+}
