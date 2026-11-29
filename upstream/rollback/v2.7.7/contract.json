@@ -1,0 +1,249 @@
+{
+    "schemaVersion": 1,
+    "generatedAt": "2026-11-29T07:01:05Z",
+    "upstream": {
+        "tag": "v2.7.7",
+        "assetSha256": "f999d75351b7dadc1a651aed074864185152a44efae88d31f33a4f44c8b5b0f9",
+        "publishedAt": "2026-11-28T12:31:53Z"
+    },
+    "hostClass": "com.anymex.runtimehost.RuntimeBridge",
+    "loggerClass": "com.anymex.runtimehost.Logger",
+    "methods": [
+        "aniyomiGetDetail(Landroid/content/Context;Ljava/lang/String;ZLjava/util/Map;)Ljava/util/Map;",
+        "aniyomiGetDetail(Landroid/content/Context;Ljava/lang/String;ZLjava/util/Map;Ljava/util/Map;)Ljava/util/Map;",
+        "aniyomiGetFilterList(Landroid/content/Context;Ljava/lang/String;Z)Ljava/util/List;",
+        "aniyomiGetImageBytes(Landroid/content/Context;Ljava/lang/String;ZLjava/lang/String;)[B",
+        "aniyomiGetLatestUpdates(Landroid/content/Context;Ljava/lang/String;ZI)Ljava/util/Map;",
+        "aniyomiGetLatestUpdates(Landroid/content/Context;Ljava/lang/String;ZILjava/util/Map;)Ljava/util/Map;",
+        "aniyomiGetPageList(Landroid/content/Context;Ljava/lang/String;ZLjava/util/Map;)Ljava/util/List;",
+        "aniyomiGetPageList(Landroid/content/Context;Ljava/lang/String;ZLjava/util/Map;Ljava/util/Map;)Ljava/util/List;",
+        "aniyomiGetPopular(Landroid/content/Context;Ljava/lang/String;ZI)Ljava/util/Map;",
+        "aniyomiGetPopular(Landroid/content/Context;Ljava/lang/String;ZILjava/util/Map;)Ljava/util/Map;",
+        "aniyomiGetPreference(Landroid/content/Context;Ljava/lang/String;Z)Ljava/util/List;",
+        "aniyomiGetVideoList(Landroid/content/Context;Ljava/lang/String;ZLjava/util/Map;)Ljava/util/List;",
+        "aniyomiGetVideoList(Landroid/content/Context;Ljava/lang/String;ZLjava/util/Map;Ljava/util/Map;)Ljava/util/List;",
+        "aniyomiGetVideoListStream(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;Lkotlin/jvm/functions/Function1;)V",
+        "aniyomiGetVideoListStream(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;Lkotlin/jvm/functions/Function1;Ljava/util/Map;)V",
+        "aniyomiSavePreference(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Object;)Z",
+        "aniyomiSearch(Landroid/content/Context;Ljava/lang/String;ZLjava/lang/String;I)Ljava/util/Map;",
+        "aniyomiSearch(Landroid/content/Context;Ljava/lang/String;ZLjava/lang/String;ILjava/util/List;)Ljava/util/Map;",
+        "aniyomiSearch(Landroid/content/Context;Ljava/lang/String;ZLjava/lang/String;ILjava/util/List;Ljava/util/Map;)Ljava/util/Map;",
+        "aniyomiStopHttpServer(Landroid/content/Context;Ljava/lang/String;Z)Z",
+        "cancelRequest(Ljava/lang/String;)Z",
+        "csGetDetail(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Ljava/util/Map;",
+        "csGetDetail(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)Ljava/util/Map;",
+        "csGetRegisteredProviders()Ljava/util/List;",
+        "csGetVideoList(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;",
+        "csGetVideoList(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)Ljava/util/List;",
+        "csGetVideoListStream(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V",
+        "csGetVideoListStream(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Ljava/util/Map;)V",
+        "csLoadPlugin(Landroid/content/Context;Ljava/lang/String;)Z",
+        "csOpenSettings(Landroid/content/Context;Ljava/lang/String;)Z",
+        "csSearch(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;I)Ljava/util/Map;",
+        "csSearch(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;ILjava/util/Map;)Ljava/util/Map;",
+        "csUnloadPlugin(Ljava/lang/String;)Z",
+        "extensionManager(Landroid/content/Context;)Lcom/anymex/runtimehost/aniyomi/AniyomiExtensionManager;",
+        "getInstalledAnimeExtensions(Landroid/content/Context;Ljava/lang/String;)Ljava/util/List;",
+        "getInstalledMangaExtensions(Landroid/content/Context;Ljava/lang/String;)Ljava/util/List;",
+        "initialize(Landroid/content/Context;)V",
+        "initialize(Landroid/content/Context;Ljava/util/Map;)V",
+        "isSubclassOfAppCompatActivity(Ljava/lang/Class;)Z",
+        "kotatsuGetDetail(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/util/Map;",
+        "kotatsuGetLatestUpdates(Landroid/content/Context;Ljava/lang/String;I)Ljava/util/Map;",
+        "kotatsuGetPageList(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;",
+        "kotatsuGetPopular(Landroid/content/Context;Ljava/lang/String;I)Ljava/util/Map;",
+        "kotatsuLoadExtensions(Landroid/content/Context;Ljava/lang/String;)Ljava/util/List;",
+        "kotatsuSearch(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;I)Ljava/util/Map;",
+        "media(Landroid/content/Context;Ljava/lang/String;Z)Lcom/anymex/runtimehost/aniyomi/AniyomiSourceMethods;",
+        "parseEpisodeInfoFromName(Ljava/lang/String;)Lkotlin/Pair;",
+        "resolveActivity(Landroid/content/Context;)Landroid/app/Activity;",
+        "resolveAppCompatActivity(Landroid/content/Context;)Landroidx/appcompat/app/AppCompatActivity;",
+        "serializeAnimeFilter(Leu/kanade/tachiyomi/animesource/model/AnimeFilter;)Ljava/util/Map;",
+        "serializeMangaFilter(Leu/kanade/tachiyomi/source/model/Filter;)Ljava/util/Map;",
+        "shutdown()V",
+        "toMap(Leu/kanade/tachiyomi/animesource/model/SAnime;)Ljava/util/Map;",
+        "toMap(Lokhttp3/Headers;)Ljava/util/Map;",
+        "videoToMap(Leu/kanade/tachiyomi/animesource/model/Video;)Ljava/util/Map;"
+    ],
+    "loggerMethods": [
+        "log(Ljava/lang/String;Lcom/anymex/runtimehost/LogLevel;)V",
+        "setLogCallback(Ljava/lang/Object;Ljava/lang/reflect/Method;)V"
+    ],
+    "sdkRequiredCalls": [
+        {
+            "method": "initialize",
+            "parameterCount": 2,
+            "required": true,
+            "purpose": "Runtime/Injekt/DataStore initialisation"
+        },
+        {
+            "method": "shutdown",
+            "parameterCount": 0,
+            "required": false,
+            "purpose": "Clean shutdown of the runtime host"
+        },
+        {
+            "method": "cancelRequest",
+            "parameterCount": 1,
+            "required": false,
+            "purpose": "Cancellation of an in-flight upstream request"
+        },
+        {
+            "method": "getInstalledAnimeExtensions",
+            "parameterCount": 2,
+            "required": true,
+            "purpose": "Anime extension discovery"
+        },
+        {
+            "method": "getInstalledMangaExtensions",
+            "parameterCount": 2,
+            "required": true,
+            "purpose": "Manga/novel extension discovery"
+        },
+        {
+            "method": "aniyomiGetPopular",
+            "parameterCount": 5,
+            "required": false,
+            "purpose": "Anime/manga popular listing"
+        },
+        {
+            "method": "aniyomiGetLatestUpdates",
+            "parameterCount": 5,
+            "required": false,
+            "purpose": "Anime/manga latest listing"
+        },
+        {
+            "method": "aniyomiSearch",
+            "parameterCount": 7,
+            "required": true,
+            "purpose": "Anime/manga search"
+        },
+        {
+            "method": "aniyomiGetDetail",
+            "parameterCount": 5,
+            "required": true,
+            "purpose": "Detail + episode/chapter list"
+        },
+        {
+            "method": "aniyomiGetVideoList",
+            "parameterCount": 5,
+            "required": true,
+            "purpose": "Video source extraction"
+        },
+        {
+            "method": "aniyomiGetPageList",
+            "parameterCount": 5,
+            "required": true,
+            "purpose": "Manga page list"
+        },
+        {
+            "method": "aniyomiGetFilterList",
+            "parameterCount": 3,
+            "required": false,
+            "purpose": "Search filter descriptors"
+        },
+        {
+            "method": "aniyomiGetPreference",
+            "parameterCount": 3,
+            "required": false,
+            "purpose": "Extension preferences"
+        },
+        {
+            "method": "aniyomiSavePreference",
+            "parameterCount": 5,
+            "required": false,
+            "purpose": "Extension preference writes"
+        },
+        {
+            "method": "aniyomiGetImageBytes",
+            "parameterCount": 4,
+            "required": false,
+            "purpose": "Authenticated image fetch"
+        },
+        {
+            "method": "aniyomiStopHttpServer",
+            "parameterCount": 3,
+            "required": false,
+            "purpose": "Stop an extension's local HTTP server"
+        },
+        {
+            "method": "csGetRegisteredProviders",
+            "parameterCount": 0,
+            "required": false,
+            "purpose": "CloudStream provider registry"
+        },
+        {
+            "method": "csLoadPlugin",
+            "parameterCount": 2,
+            "required": false,
+            "purpose": "CloudStream plugin loading"
+        },
+        {
+            "method": "csUnloadPlugin",
+            "parameterCount": 1,
+            "required": false,
+            "purpose": "CloudStream plugin unloading"
+        },
+        {
+            "method": "csSearch",
+            "parameterCount": 5,
+            "required": false,
+            "purpose": "CloudStream search"
+        },
+        {
+            "method": "csGetDetail",
+            "parameterCount": 4,
+            "required": false,
+            "purpose": "CloudStream detail"
+        },
+        {
+            "method": "csGetVideoList",
+            "parameterCount": 4,
+            "required": false,
+            "purpose": "CloudStream link extraction"
+        },
+        {
+            "method": "csGetVideoListStream",
+            "parameterCount": 5,
+            "required": false,
+            "purpose": "CloudStream incremental link extraction"
+        },
+        {
+            "method": "kotatsuLoadExtensions",
+            "parameterCount": 2,
+            "required": false,
+            "purpose": "Kotatsu extension discovery"
+        },
+        {
+            "method": "kotatsuGetPopular",
+            "parameterCount": 3,
+            "required": false,
+            "purpose": "Kotatsu popular listing"
+        },
+        {
+            "method": "kotatsuGetLatestUpdates",
+            "parameterCount": 3,
+            "required": false,
+            "purpose": "Kotatsu latest listing"
+        },
+        {
+            "method": "kotatsuSearch",
+            "parameterCount": 4,
+            "required": false,
+            "purpose": "Kotatsu search"
+        },
+        {
+            "method": "kotatsuGetDetail",
+            "parameterCount": 5,
+            "required": false,
+            "purpose": "Kotatsu detail + chapters"
+        },
+        {
+            "method": "kotatsuGetPageList",
+            "parameterCount": 4,
+            "required": false,
+            "purpose": "Kotatsu page list"
+        }
+    ],
+    "sha256": "3d6d39908391ca59775a1f26f711b58176375052202306840839a8cb3f8aed2c"
+}

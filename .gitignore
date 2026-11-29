@@ -1,0 +1,23 @@
+# Gradle / Android build output
+.gradle/
+build/
+.kotlin/
+local.properties
+captures/
+
+# IDE
+.idea/
+*.iml
+.DS_Store
+
+# Local read-only clone used while analysing upstream (see docs/UPSTREAM_SYNC.md).
+# The upstream sources are never vendored into this repository.
+upstream-src/
+
+# Downloaded upstream artifacts: caches from :upstream-sync:checkUpstream/syncUpstream
+# and the optional bundle written by :upstream-sync:fetchArtifact. Both are fetched and
+# checksum-verified at build/run time instead of being committed.
+upstream/.cache/
+upstream-adapter/src/main/assets/*.apk
+upstream-sync/benchmark.txt
+sync.log

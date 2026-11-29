@@ -1,0 +1,165 @@
+name: Upstream sync
+
+on:
+  schedule:
+    # Daily. The upstream bridge publishes releases irregularly, so a check is cheap and the
+    # job only writes when the pin actually moves.
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  # Needed to start the Build workflow for a branch pushed with GITHUB_TOKEN: pushes made with that
+  # token do not trigger workflows on their own.
+  actions: write
+
+concurrency:
+  group: upstream-sync
+  cancel-in-progress: false
+
+env:
+  GRADLE_OPTS: -Dorg.gradle.daemon=false
+
+jobs:
+  sync:
+    name: Adopt compatible upstream releases
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out
+        uses: actions/checkout@v5
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      # Gradle configures the Android modules even for :upstream-sync, so the SDK must exist.
+      - name: Set up the Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: "platform-tools platforms;android-36 build-tools;36.0.0"
+          accept-android-sdk-licenses: true
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      # Exit codes: 0 compatible/up to date, 3 review required, 2 breaking, 1 error.
+      # --apply only ever writes for a COMPATIBLE change; REVIEW needs a human (--force) and
+      # BREAKING is refused outright.
+      - name: Check upstream and adopt a compatible release
+        id: sync
+        run: |
+          set -o pipefail
+          set +e
+          ./gradlew :upstream-sync:syncUpstream --stacktrace 2>&1 | tee sync.log
+          status=${PIPESTATUS[0]}
+          set -e
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+          echo "upstream-sync exit status: $status"
+
+      - name: Collect the result
+        id: result
+        if: always()
+        run: |
+          report=upstream/reports/latest.md
+          tag=$(jq -r '.release.tag // "unknown"' upstream/upstream.lock.json 2>/dev/null || echo unknown)
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          if [ -f "$report" ]; then
+            echo "report=$report" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Open a pull request for the compatible update
+        if: steps.sync.outputs.status == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # The report is regenerated on every run, so only the pin itself means a release was adopted.
+          if git diff --quiet -- upstream/upstream.lock.json upstream/contract.json \
+               upstream-adapter/src/main/kotlin/com/universalruntime/adapter/generated/UpstreamPin.kt; then
+            echo "Pinned release is already the latest; nothing to adopt."
+            exit 0
+          fi
+          tag="${{ steps.result.outputs.tag }}"
+          branch="upstream/sync-${tag//[^A-Za-z0-9._-]/-}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add upstream upstream-adapter
+          git commit -m "chore(upstream): adopt $tag"
+          git push --force origin "$branch"
+          existing=$(gh pr list --head "$branch" --state open --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            echo "Pull request #$existing already tracks $branch."
+          elif ! gh pr create \
+            --base "${{ github.event.repository.default_branch }}" \
+            --head "$branch" \
+            --title "chore(upstream): adopt $tag" \
+            --body-file upstream/reports/latest.md; then
+            # Repositories can forbid Actions from opening pull requests; leave a reviewable trail anyway.
+            echo "::warning::Could not create the pull request; opening an issue instead."
+            gh issue create \
+              --title "Upstream $tag is ready to adopt" \
+              --body "Branch $branch is pushed with the compatible update, but this repository does not allow GitHub Actions to open pull requests. Compare: https://github.com/${{ github.repository }}/compare/${{ github.event.repository.default_branch }}...$branch"
+          fi
+          # GITHUB_TOKEN pushes do not enqueue workflows, so ask for the Build run explicitly.
+          gh workflow run ci.yml --ref "$branch" || echo "::warning::Could not dispatch Build for $branch."
+
+      - name: Open an issue when the change needs review
+        if: steps.sync.outputs.status == '3'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create upstream-review --color fbca04 \
+            --description "Upstream API change needs a human decision" --force
+          title="Upstream ${{ steps.result.outputs.tag }} needs review"
+          existing=$(gh issue list --state open --json number,title \
+            --jq ".[] | select(.title == \"$title\") | .number" | head -n1)
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body-file upstream/reports/latest.md
+          else
+            gh issue create --title "$title" --label upstream-review \
+              --body-file upstream/reports/latest.md
+          fi
+          echo "::error::Upstream ${{ steps.result.outputs.tag }} removes calls; nothing was adopted."
+          exit 1
+
+      - name: Open an issue when the change is breaking
+        if: steps.sync.outputs.status == '2'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create upstream-breaking --color b60205 \
+            --description "Upstream removed a call the SDK requires" --force
+          title="Upstream ${{ steps.result.outputs.tag }} is a breaking change"
+          existing=$(gh issue list --state open --json number,title \
+            --jq ".[] | select(.title == \"$title\") | .number" | head -n1)
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body-file upstream/reports/latest.md
+          else
+            gh issue create --title "$title" --label upstream-breaking \
+              --body-file upstream/reports/latest.md
+          fi
+          echo "::error::Upstream ${{ steps.result.outputs.tag }} is breaking; the pin was left untouched."
+          exit 1
+
+      - name: Fail on sync errors
+        if: steps.sync.outputs.status != '0' && steps.sync.outputs.status != '2' && steps.sync.outputs.status != '3'
+        run: |
+          echo "::error::upstream-sync failed with exit status ${{ steps.sync.outputs.status }}; see sync.log."
+          exit 1
+
+      - name: Upload the sync log and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: upstream-sync
+          path: |
+            sync.log
+            upstream/reports/latest.md
+          if-no-files-found: warn
+          retention-days: 30

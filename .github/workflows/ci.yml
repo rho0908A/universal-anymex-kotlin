@@ -1,0 +1,87 @@
+name: Build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GRADLE_OPTS: -Dorg.gradle.daemon=false
+
+jobs:
+  build:
+    name: Verify, test and assemble
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out
+        uses: actions/checkout@v5
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      # The runner image does not export ANDROID_HOME/sdkmanager, so provision the SDK explicitly.
+      - name: Set up the Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: "platform-tools platforms;android-36 build-tools;36.0.0"
+          accept-android-sdk-licenses: true
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      # Offline: lock, contract.json and the generated UpstreamPin.kt must agree.
+      - name: Verify the checked-in upstream pin
+        run: ./gradlew :upstream-sync:verifyUpstream --stacktrace
+
+      # Real artifact, checksum-verified against the lock. Makes the DEX-surface tests run
+      # against the pinned APK instead of being skipped.
+      - name: Fetch the pinned upstream APK
+        run: ./gradlew :upstream-sync:fetchArtifact --stacktrace
+
+      - name: Unit tests
+        run: >-
+          ./gradlew
+          :universal-runtime-core:test
+          :upstream-adapter:test
+          :universal-runtime-sdk:test
+          :upstream-sync:test
+          --stacktrace
+
+      - name: Assemble the SDK and the demo app
+        run: ./gradlew :universal-runtime-sdk:assembleDebug :demo-app:assembleDebug --stacktrace
+
+      # The adapter's only per-call cost is one cached reflective dispatch plus map->model
+      # conversion. This is a JVM proxy for ART, not a device measurement.
+      - name: Measure adapter overhead
+        run: |
+          set -o pipefail
+          ./gradlew :upstream-sync:benchmarkAdapter 2>&1 | tee benchmark.txt
+          {
+            echo "### Adapter overhead (JVM proxy for ART; the adapter is not a proxy)"
+            echo '```'
+            cat benchmark.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: universal-runtime-debug
+          path: |
+            demo-app/build/outputs/apk/debug/*.apk
+            upstream/reports/latest.md
+            benchmark.txt
+          if-no-files-found: warn
+          retention-days: 14
