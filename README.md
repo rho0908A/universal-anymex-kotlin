@@ -176,6 +176,28 @@ Buttons: connect, list extensions, search, load details, extract video sources (
 
 The demo starts with no extensions installed; install at least one Aniyomi/Tachiyomi anime extension APK (they are third-party files, not included here) to get results.
 
+## Kiroku: the reference native client
+
+[Kiroku](https://github.com/rho0908A/Kiroku) (native Kotlin, no Flutter) uses this SDK for its
+Aniyomi sources. Kiroku does not consume the SDK as a Maven dependency: `tools/sync_kiroku.py`
+generates a single Gradle module (`runtime/`) in the Kiroku checkout from the sources of this
+repository, and `--check` fails when the two drift apart. That keeps the SDK's code in exactly one
+place while leaving Kiroku's build self-contained.
+
+```bash
+python3 tools/sync_kiroku.py --kiroku ../kiroku           # write runtime/
+python3 tools/sync_kiroku.py --kiroku ../kiroku --check   # CI: fail on drift
+```
+
+Kiroku's `ani.dantotsu.runtime.ExtensionRuntime` owns one `UniversalExtensionRuntime`, downloads the
+pinned upstream APK on first connect (`ArtifactPolicy.PINNED_DOWNLOAD`, SHA-256 verified, cached) and
+exposes the installed sources as its own `AnimeParser`s. Kiroku never bundles the upstream APK, so
+its releases are not redistributions of upstream's work.
+
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the full integration report: how upstream
+loads its runtime, why there is no Binder/service layer to reuse, what the SDK adds, the data
+contract, the performance argument and the upstream-sync cycle.
+
 ## Upstream pinning and sync
 
 Upstream is the source of truth, and it is pinned by release tag **and** SHA-256 in `upstream/upstream.lock.json`. The generated pin lives in `upstream-adapter/.../generated/UpstreamPin.kt`; the published method contract is `upstream/contract.json`; every adoption keeps a rollback copy in `upstream/rollback/<tag>/`.
@@ -213,6 +235,8 @@ upstream-adapter/         DexClassLoader host, artifact store/pins, log forwardi
 universal-runtime-sdk/    UniversalExtensionRuntime + Extensions/Anime/Manga/CloudStream/Kotatsu APIs
 upstream-sync/            CLI + Gradle tasks: verify, check, adopt, fetch, benchmark, analyse
 demo-app/                 Media3 demo player
+tools/sync_kiroku.py      generates Kiroku's runtime/ module from these sources
+docs/ARCHITECTURE.md      architecture and integration report
 upstream/                 lock, contract, generated reports, rollback snapshots
 ```
 
