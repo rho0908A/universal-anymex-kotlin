@@ -1,10 +1,10 @@
 {
     "schemaVersion": 1,
-    "generatedAt": "2026-11-29T07:08:11Z",
+    "generatedAt": "2026-12-01T22:06:52Z",
     "upstream": {
-        "tag": "v2.7.7",
-        "assetSha256": "f999d75351b7dadc1a651aed074864185152a44efae88d31f33a4f44c8b5b0f9",
-        "publishedAt": "2026-11-28T12:31:53Z"
+        "tag": "v2.7.8",
+        "assetSha256": "4ae08e03f2b01d1a547e78681b29d64f244cd3bda5ad5c3a78be42f38713dace",
+        "publishedAt": "2026-11-29T19:11:56Z"
     },
     "hostClass": "com.anymex.runtimehost.RuntimeBridge",
     "loggerClass": "com.anymex.runtimehost.Logger",
@@ -54,6 +54,9 @@
         "kotatsuSearch(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;I)Ljava/util/Map;",
         "resolveActivity(Landroid/content/Context;)Landroid/app/Activity;",
         "resolveAppCompatActivity(Landroid/content/Context;)Landroidx/appcompat/app/AppCompatActivity;",
+        "setDns(Ljava/lang/String;)Z",
+        "setDns(Ljava/lang/String;Ljava/lang/String;)Z",
+        "setDns(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Z",
         "shutdown()V"
     ],
     "loggerMethods": [
@@ -236,5 +239,5 @@
             "purpose": "Kotatsu page list"
         }
     ],
-    "sha256": "20df8ee21e0e04f5a9b8704a4626ff39167f0b6f4671da5a51740e3760d06c0e"
+    "sha256": "a8e5905b429a5bc570521e391938a7ff558b32e120168213aac6c8172056fad4"
 }

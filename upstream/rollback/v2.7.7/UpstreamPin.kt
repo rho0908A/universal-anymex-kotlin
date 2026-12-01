@@ -16,7 +16,7 @@ object UpstreamPin {
         sizeBytes = 15620653L,
     )
 
-    const val SYNCED_AT: String = "2026-11-29T07:01:05Z"
+    const val SYNCED_AT: String = "2026-11-29T07:08:11Z"
 
-    const val CONTRACT_SHA256: String = "3d6d39908391ca59775a1f26f711b58176375052202306840839a8cb3f8aed2c"
+    const val CONTRACT_SHA256: String = "20df8ee21e0e04f5a9b8704a4626ff39167f0b6f4671da5a51740e3760d06c0e"
 }
