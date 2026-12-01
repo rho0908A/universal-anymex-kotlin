@@ -1,6 +1,6 @@
 {
     "schemaVersion": 1,
-    "generatedAt": "2026-11-29T07:01:05Z",
+    "generatedAt": "2026-11-29T07:08:11Z",
     "upstream": {
         "tag": "v2.7.7",
         "assetSha256": "f999d75351b7dadc1a651aed074864185152a44efae88d31f33a4f44c8b5b0f9",
@@ -42,28 +42,19 @@
         "csSearch(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;I)Ljava/util/Map;",
         "csSearch(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;ILjava/util/Map;)Ljava/util/Map;",
         "csUnloadPlugin(Ljava/lang/String;)Z",
-        "extensionManager(Landroid/content/Context;)Lcom/anymex/runtimehost/aniyomi/AniyomiExtensionManager;",
         "getInstalledAnimeExtensions(Landroid/content/Context;Ljava/lang/String;)Ljava/util/List;",
         "getInstalledMangaExtensions(Landroid/content/Context;Ljava/lang/String;)Ljava/util/List;",
         "initialize(Landroid/content/Context;)V",
         "initialize(Landroid/content/Context;Ljava/util/Map;)V",
-        "isSubclassOfAppCompatActivity(Ljava/lang/Class;)Z",
         "kotatsuGetDetail(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/util/Map;",
         "kotatsuGetLatestUpdates(Landroid/content/Context;Ljava/lang/String;I)Ljava/util/Map;",
         "kotatsuGetPageList(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;",
         "kotatsuGetPopular(Landroid/content/Context;Ljava/lang/String;I)Ljava/util/Map;",
         "kotatsuLoadExtensions(Landroid/content/Context;Ljava/lang/String;)Ljava/util/List;",
         "kotatsuSearch(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;I)Ljava/util/Map;",
-        "media(Landroid/content/Context;Ljava/lang/String;Z)Lcom/anymex/runtimehost/aniyomi/AniyomiSourceMethods;",
-        "parseEpisodeInfoFromName(Ljava/lang/String;)Lkotlin/Pair;",
         "resolveActivity(Landroid/content/Context;)Landroid/app/Activity;",
         "resolveAppCompatActivity(Landroid/content/Context;)Landroidx/appcompat/app/AppCompatActivity;",
-        "serializeAnimeFilter(Leu/kanade/tachiyomi/animesource/model/AnimeFilter;)Ljava/util/Map;",
-        "serializeMangaFilter(Leu/kanade/tachiyomi/source/model/Filter;)Ljava/util/Map;",
-        "shutdown()V",
-        "toMap(Leu/kanade/tachiyomi/animesource/model/SAnime;)Ljava/util/Map;",
-        "toMap(Lokhttp3/Headers;)Ljava/util/Map;",
-        "videoToMap(Leu/kanade/tachiyomi/animesource/model/Video;)Ljava/util/Map;"
+        "shutdown()V"
     ],
     "loggerMethods": [
         "log(Ljava/lang/String;Lcom/anymex/runtimehost/LogLevel;)V",
@@ -245,5 +236,5 @@
             "purpose": "Kotatsu page list"
         }
     ],
-    "sha256": "3d6d39908391ca59775a1f26f711b58176375052202306840839a8cb3f8aed2c"
+    "sha256": "20df8ee21e0e04f5a9b8704a4626ff39167f0b6f4671da5a51740e3760d06c0e"
 }
