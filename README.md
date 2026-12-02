@@ -10,7 +10,7 @@ Your app talks to a normal Kotlin API. The actual extension execution — DEX lo
 | Published contract | 46 upstream bridge methods (`upstream/contract.json`) |
 | Min Android | API 26 (Android 8.0) |
 | Toolchain | AGP 8.12.3, Kotlin 2.1.0, JDK 17, compileSdk 36 |
-| CI | [![Build](https://github.com/rho0908A/universal-anymex-kotlin/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/rho0908A/universal-anymex-kotlin/actions/workflows/ci.yml) |
+| CI | [![Build](https://github.com/saizenasato/universal-anymex-kotlin/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/saizenasato/universal-anymex-kotlin/actions/workflows/ci.yml) |
 
 ## What this is and is not
 
@@ -178,7 +178,7 @@ The demo starts with no extensions installed; install at least one Aniyomi/Tachi
 
 ## Kiroku: the reference native client
 
-[Kiroku](https://github.com/rho0908A/Kiroku) (native Kotlin, no Flutter) uses this SDK for its
+[Kiroku](https://github.com/saizenasato/Kiroku) (native Kotlin, no Flutter) uses this SDK for its
 Aniyomi sources. Kiroku does not consume the SDK as a Maven dependency: `tools/sync_kiroku.py`
 generates a single Gradle module (`runtime/`) in the Kiroku checkout from the sources of this
 repository, and `--check` fails when the two drift apart. That keeps the SDK's code in exactly one
