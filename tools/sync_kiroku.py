@@ -152,7 +152,7 @@ def collect() -> tuple[dict[str, bytes], str]:
         commit = "unknown"
 
     metadata = {
-        "repository": "https://github.com/rho0908A/universal-anymex-kotlin",
+        "repository": "https://github.com/saizenasato/universal-anymex-kotlin",
         "commit": commit,
         "modules": SOURCE_MODULES,
     }
